@@ -22,7 +22,7 @@ pipeline {
                     minikube image load webapp:latest
                     
                     # Apply Manifests & perform rolling restart
-                    kubectl apply -f k8s.yaml
+                    kubectl apply -f k8's.yaml
                     kubectl rollout restart deployment/webapp-deployment
                     kubectl rollout status deployment/webapp-deployment --timeout=60s
                 '''
