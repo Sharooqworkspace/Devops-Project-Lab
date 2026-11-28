@@ -14,10 +14,9 @@ pipeline {
         stage('3. Deploy to Kubernetes Cluster') {
             steps {
                 sh '''
-                    export HOME=/var/lib/jenkins
-                    export MINIKUBE_HOME=/var/lib/jenkins
+                    export PATH=$PATH:/usr/local/bin
+                    export MINIKUBE_HOME=/home/ubuntu
                     export KUBECONFIG=/var/lib/jenkins/.kube/config
-                    minikube image load webapp:latest
                     
                     # Load container image into Minikube engine
                     minikube image load webapp:latest
