@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('1. Checkout Code') {
             steps {
-                git branch: 'main', url: 'https://github.com/<YOUR_GITHUB_USERNAME>/<repository-name>.git'
+                git branch: 'main', url: 'https://github.com/Sharooqworkspace/Devops-Project-Lab.git'
             }
         }
         stage('2. Build Docker Image') {
@@ -38,7 +38,7 @@ pipeline {
                     curl -s -X POST \
                       -H "Authorization: Bearer $GITHUB_TOKEN" \
                       -H "Accept: application/vnd.github.v3+json" \
-                      https://api.github.com/repos/<YOUR_GITHUB_USERNAME>/<repository-name>/statuses/$COMMIT_HASH \
+                      https://api.github.com/repos/Sharooqworkspace/Devops-Project-Lab/statuses/$COMMIT_HASH \
                       -d "{\\"state\\": \\"success\\", \\"target_url\\": \\"${BUILD_URL}\\", \\"description\\": \\"Deployed to Kubernetes NodePort 30300\\", \\"context\\": \\"continuous-integration/jenkins\\"}"
                 '''
             }
